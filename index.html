@@ -356,7 +356,12 @@
     const DEFAULT_REPORT_SETTINGS = {
       instansiBaris1: 'PEMERINTAH KABUPATEN / KOTA',
       instansiBaris2: 'DINAS PENDIDIKAN DAN KEBUDAYAAN',
-      alamat: 'Jl. Raya Pendidikan No. 1, Telp. (031) 123456 • email: disdik@pemda.go.id',
+      alamat: 'Jl. Raya Pendidikan No. 1',
+      telponAlamat: 'Telp. (031) 123456 • Email: disdik@pemda.go.id',
+      laman: 'Laman: disdik.pemda.go.id',
+      logoPemkot: '',
+      namaKoordinator: '',
+      nipKoordinator: '',
       namaPengawas: 'Dr. H. Ahmad Fauzi, M.Pd.',
       nipPengawas: '19700512 199503 1 004',
       tempatTanggal: 'Surabaya, 29 Desember 2026',
@@ -843,8 +848,8 @@
 
           <!-- Catatan -->
           <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
-            <h3 class="text-sm font-extrabold text-primary mb-2">Catatan / Uraian / Tindak Lanjut ${stage.short}</h3>
-            <textarea id="stageNotesTextarea" rows="4" onchange="updateStageNotes('${stage.id}', this.value)" placeholder="Tuliskan hasil refleksi, temuan utama, atau catatan pendampingan pada tahap ini..." class="w-full p-3.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-tealbrand/40">${escapeHtml(data.notes || '')}</textarea>
+            <h3 class="text-sm font-extrabold text-primary mb-2">Catatan Hasil Diskusi dan Tindak Lanjut (${stage.short})</h3>
+            <textarea id="stageNotesTextarea" rows="4" onchange="updateStageNotes('${stage.id}', this.value)" placeholder="Tuliskan hasil diskusi, temuan utama, dan tindak lanjut pada tahap ini..." class="w-full p-3.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-tealbrand/40">${escapeHtml(data.notes || '')}</textarea>
             <div class="flex flex-wrap items-center justify-between gap-2 mt-2">
               <p class="text-[11px] text-slate-400">Tersimpan otomatis saat Anda keluar dari kotak teks atau klik tombol Simpan.</p>
               <button type="button" onclick="saveAllDataExplicit()" class="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition">
@@ -922,21 +927,98 @@
               </div>
             </div>
 
+            <!-- Edit Header / Nama Dinas, Logo Pemkot & Identitas -->
+            <div class="pt-4 border-t border-slate-100 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
+              <div class="space-y-2.5 p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                <h3 class="font-extrabold text-primary text-xs">Edit Header & Kop Surat (5 Baris)</h3>
+                <div>
+                  <label class="block font-semibold text-slate-600 mb-1">Baris 1: Nama Induk Instansi</label>
+                  <input type="text" value="${escapeHtml(reportSettings.instansiBaris1)}" oninput="updateReportSetting('instansiBaris1', this.value)" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-tealbrand/40" />
+                </div>
+                <div>
+                  <label class="block font-semibold text-slate-600 mb-1">Baris 2: Nama Instansi</label>
+                  <input type="text" value="${escapeHtml(reportSettings.instansiBaris2)}" oninput="updateReportSetting('instansiBaris2', this.value)" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-tealbrand/40" />
+                </div>
+                <div>
+                  <label class="block font-semibold text-slate-600 mb-1">Baris 3: Alamat</label>
+                  <input type="text" value="${escapeHtml(reportSettings.alamat)}" oninput="updateReportSetting('alamat', this.value)" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-tealbrand/40" />
+                </div>
+                <div>
+                  <label class="block font-semibold text-slate-600 mb-1">Baris 4: Telpon / Alamat</label>
+                  <input type="text" value="${escapeHtml(reportSettings.telponAlamat)}" oninput="updateReportSetting('telponAlamat', this.value)" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-tealbrand/40" />
+                </div>
+                <div>
+                  <label class="block font-semibold text-slate-600 mb-1">Baris 5: Laman</label>
+                  <input type="text" value="${escapeHtml(reportSettings.laman)}" oninput="updateReportSetting('laman', this.value)" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-tealbrand/40" />
+                </div>
+              </div>
+
+              <div class="space-y-2.5 p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                <h3 class="font-extrabold text-primary text-xs">Upload Logo Pemkot / Dinas</h3>
+                <div class="flex items-center gap-3">
+                  <div class="w-16 h-16 rounded-xl border border-dashed border-slate-300 bg-white flex items-center justify-center overflow-hidden shrink-0">
+                    ${reportSettings.logoPemkot
+                      ? `<img src="${reportSettings.logoPemkot}" alt="Logo Pemkot" class="max-h-14 max-w-14 object-contain" />`
+                      : `<span class="text-[10px] text-slate-400 text-center px-1">Belum ada logo</span>`}
+                  </div>
+                  <div class="space-y-1.5 flex-1">
+                    <input type="file" id="logoPemkotInput" accept="image/*" class="hidden" onchange="handleLogoPemkotUpload(event)" />
+                    <button type="button" onclick="document.getElementById('logoPemkotInput').click()" class="w-full px-3 py-1.5 rounded-lg bg-tealbrand text-white font-bold hover:bg-teal-600 transition">↑ Upload Logo</button>
+                    ${reportSettings.logoPemkot
+                      ? `<button type="button" onclick="removeLogoPemkot()" class="w-full px-3 py-1.5 rounded-lg bg-rose-50 text-rose-600 font-bold hover:bg-rose-100 transition">Hapus Logo</button>`
+                      : ''}
+                  </div>
+                </div>
+                <p class="text-[10px] text-slate-400">Gunakan gambar PNG/JPG agar logo tampil jelas di Kop Surat & hasil cetak.</p>
+              </div>
+
+              <div class="space-y-2.5 p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                <h3 class="font-extrabold text-primary text-xs">Identitas Koordinator & Pengawas</h3>
+                <div class="grid grid-cols-1 gap-2">
+                  <div>
+                    <label class="block font-semibold text-slate-600 mb-0.5">Nama Koordinator Pengawas</label>
+                    <input type="text" placeholder="Opsional" value="${escapeHtml(reportSettings.namaKoordinator)}" oninput="updateReportSetting('namaKoordinator', this.value)" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-tealbrand/40" />
+                  </div>
+                  <div>
+                    <label class="block font-semibold text-slate-600 mb-0.5">NIP Koordinator Pengawas</label>
+                    <input type="text" placeholder="Opsional" value="${escapeHtml(reportSettings.nipKoordinator)}" oninput="updateReportSetting('nipKoordinator', this.value)" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-tealbrand/40" />
+                  </div>
+                  <div>
+                    <label class="block font-semibold text-slate-600 mb-0.5">Nama Pengawas Sekolah</label>
+                    <input type="text" value="${escapeHtml(reportSettings.namaPengawas)}" oninput="updateReportSetting('namaPengawas', this.value)" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-tealbrand/40" />
+                  </div>
+                  <div>
+                    <label class="block font-semibold text-slate-600 mb-0.5">NIP Pengawas Sekolah</label>
+                    <input type="text" value="${escapeHtml(reportSettings.nipPengawas)}" oninput="updateReportSetting('nipPengawas', this.value)" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-tealbrand/40" />
+                  </div>
+                  <div>
+                    <label class="block font-semibold text-slate-600 mb-0.5">Tempat & Tanggal Laporan</label>
+                    <input type="text" value="${escapeHtml(reportSettings.tempatTanggal)}" oninput="updateReportSetting('tempatTanggal', this.value)" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-tealbrand/40" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
             <!-- Tombol Aksi Cetak / Unduh -->
             <div class="flex flex-wrap gap-2 pt-2">
-              <button onclick="window.print()" class="px-4 py-2 rounded-xl bg-primary text-white text-xs font-bold hover:bg-[#162C49] shadow-sm transition">🖨️ Cetak / Simpan PDF</button>
-              <button onclick="exportReportWord()" class="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold hover:bg-blue-700 shadow-sm transition">↓ Unduh Word (.doc)</button>
-              <button onclick="exportReportHtml()" class="px-4 py-2 rounded-xl bg-slate-700 text-white text-xs font-bold hover:bg-slate-800 shadow-sm transition">↓ Unduh HTML (.html)</button>
+              <button type="button" onclick="printReport()" class="px-4 py-2 rounded-xl bg-primary text-white text-xs font-bold hover:bg-[#162C49] shadow-sm transition">🖨️ Cetak / Simpan PDF</button>
+              <button type="button" onclick="exportReportWord()" class="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold hover:bg-blue-700 shadow-sm transition">↓ Unduh Word (.doc)</button>
+              <button type="button" onclick="exportReportHtml()" class="px-4 py-2 rounded-xl bg-slate-700 text-white text-xs font-bold hover:bg-slate-800 shadow-sm transition">↓ Unduh HTML (.html)</button>
             </div>
           </div>
 
           <!-- Pratinjau Kertas A4 WYSIWYG -->
           <div id="printableReport" class="a4-paper ${reportOrientation === 'landscape' ? 'landscape' : ''} p-8 sm:p-10 rounded-xl border border-slate-200">
             ${reportSettings.showKop ? `
-              <div class="kop-border pb-3 mb-5 text-center">
-                <p class="text-xs font-bold tracking-wider uppercase text-slate-700">${escapeHtml(reportSettings.instansiBaris1)}</p>
-                <h2 class="text-lg font-extrabold tracking-wide uppercase text-slate-900">${escapeHtml(reportSettings.instansiBaris2)}</h2>
-                <p class="text-[11px] text-slate-600 mt-0.5">${escapeHtml(reportSettings.alamat)}</p>
+              <div class="kop-border pb-3 mb-5 flex items-center gap-4">
+                ${reportSettings.logoPemkot ? `<img src="${reportSettings.logoPemkot}" alt="Logo Pemkot" class="w-16 h-16 object-contain shrink-0" />` : ''}
+                <div class="flex-1 text-center ${reportSettings.logoPemkot ? 'pr-16' : ''}">
+                  <p class="text-xs font-bold tracking-wider uppercase text-slate-700">${escapeHtml(reportSettings.instansiBaris1)}</p>
+                  <h2 class="text-lg font-extrabold tracking-wide uppercase text-slate-900">${escapeHtml(reportSettings.instansiBaris2)}</h2>
+                  <p class="text-[11px] text-slate-700 mt-0.5">${escapeHtml(reportSettings.alamat)}</p>
+                  <p class="text-[11px] text-slate-600">${escapeHtml(reportSettings.telponAlamat)}</p>
+                  <p class="text-[11px] text-slate-600">${escapeHtml(reportSettings.laman)}</p>
+                </div>
               </div>
             ` : ''}
 
@@ -1005,11 +1087,12 @@
                         `).join('')}
                       </tbody>
                     </table>
-                    ${stData.notes ? `
-                      <div class="mt-2 p-2.5 border border-slate-300 bg-slate-50 text-[11px]">
-                        <span class="font-bold">Catatan / Tindak Lanjut:</span> ${escapeHtml(stData.notes)}
-                      </div>
-                    ` : ''}
+                    <div class="mt-2 p-2.5 border border-slate-400 bg-slate-50/60 text-[11px] min-h-[64px]">
+                      <div class="font-bold text-slate-800 mb-1">Catatan Hasil Diskusi dan Tindak Lanjut:</div>
+                      ${stData.notes
+                        ? `<div class="whitespace-pre-wrap text-slate-800">${escapeHtml(stData.notes)}</div>`
+                        : `<div class="border-b border-dotted border-slate-400 h-5"></div><div class="border-b border-dotted border-slate-400 h-5"></div>`}
+                    </div>
                   </div>
                 `;
               }).join('')}
@@ -1066,10 +1149,100 @@
                   <p class="text-slate-600 text-[10px]">NIP. ${escapeHtml(reportSettings.nipPengawas)}</p>
                 </div>
               </div>
+              ${reportSettings.namaKoordinator ? `
+                <div class="mt-6 text-center text-[11px] text-slate-800 print-break-inside-avoid">
+                  <p>Mengetahui,</p>
+                  <p class="font-bold">Koordinator Pengawas Sekolah,</p>
+                  <div class="h-14"></div>
+                  <p class="font-bold underline">${escapeHtml(reportSettings.namaKoordinator)}</p>
+                  <p class="text-slate-600 text-[10px]">NIP. ${escapeHtml(reportSettings.nipKoordinator || '..........................................')}</p>
+                </div>
+              ` : ''}
             ` : ''}
           </div>
         </div>
       `;
+    }
+
+    function updateReportSetting(key, value) {
+      reportSettings[key] = value;
+      saveReportSettings();
+      const preview = document.getElementById('printableReport');
+      if (preview && currentTab === 'report') {
+        const tmp = document.createElement('div');
+        tmp.innerHTML = renderReport();
+        const nextPreview = tmp.querySelector('#printableReport');
+        if (nextPreview) preview.innerHTML = nextPreview.innerHTML;
+      }
+    }
+
+    function handleLogoPemkotUpload(event) {
+      const file = event.target.files?.[0];
+      event.target.value = '';
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        reportSettings.logoPemkot = e.target.result;
+        saveReportSettings();
+        renderCurrentTab();
+        showToast('Logo Pemkot berhasil diunggah.');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function removeLogoPemkot() {
+      reportSettings.logoPemkot = '';
+      saveReportSettings();
+      renderCurrentTab();
+      showToast('Logo Pemkot dihapus.');
+    }
+
+    function printReport() {
+      const content = document.getElementById('printableReport')?.innerHTML;
+      if (!content) {
+        showToast('Tidak ada konten laporan untuk dicetak.', true);
+        return;
+      }
+
+      const printHtml = `<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <title>Laporan Pengawasan Sekolah</title>
+  <script src="https://cdn.tailwindcss.com"><\/script>
+  <style>
+    body { font-family: 'Inter', Arial, sans-serif; background: #fff; color: #0f172a; margin: 0; padding: 12mm; }
+    .kop-border { border-bottom: 3px double #0f172a; }
+    .print-break-inside-avoid { break-inside: avoid; page-break-inside: avoid; }
+    @page { size: A4 ${reportOrientation}; margin: 15mm; }
+  </style>
+</head>
+<body>
+  ${content}
+  <script>
+    window.onload = function () {
+      setTimeout(function () {
+        window.print();
+      }, 300);
+    };
+  <\/script>
+</body>
+</html>`;
+
+      try {
+        const win = window.open('', '_blank', 'width=900,height=700');
+        if (win) {
+          win.document.open();
+          win.document.write(printHtml);
+          win.document.close();
+          showToast('Membuka jendela cetak / Simpan PDF...');
+        } else {
+          // Fallback jika popup diblokir browser
+          window.print();
+        }
+      } catch (err) {
+        window.print();
+      }
     }
 
     function exportReportWord() {
