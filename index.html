@@ -1002,7 +1002,7 @@
             <!-- Tombol Aksi Cetak / Unduh -->
             <div class="flex flex-wrap gap-2 pt-2">
               <button type="button" onclick="printReport()" class="px-4 py-2 rounded-xl bg-primary text-white text-xs font-bold hover:bg-[#162C49] shadow-sm transition">🖨️ Cetak / Simpan PDF</button>
-              <button type="button" onclick="exportReportWord()" class="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold hover:bg-blue-700 shadow-sm transition">↓ Unduh Word (.doc)</button>
+              <button type="button" onclick="exportReportPdf()" class="px-4 py-2 rounded-xl bg-rose-600 text-white text-xs font-bold hover:bg-rose-700 shadow-sm transition">↓ Unduh PDF (.pdf)</button>
               <button type="button" onclick="exportReportHtml()" class="px-4 py-2 rounded-xl bg-slate-700 text-white text-xs font-bold hover:bg-slate-800 shadow-sm transition">↓ Unduh HTML (.html)</button>
             </div>
           </div>
@@ -1240,9 +1240,14 @@
           // Fallback jika popup diblokir browser
           window.print();
         }
-      } catch (err) {
+      } catch (e) {
         window.print();
       }
+    }
+
+    function exportReportPdf() {
+      printReport();
+      showToast('Pada jendela cetak, pilih "Simpan sebagai PDF" / "Save as PDF".');
     }
 
     function exportReportWord() {
